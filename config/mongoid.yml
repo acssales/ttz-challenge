@@ -32,10 +32,10 @@ development:
         #     - use: web
 
         # The name of the user for authentication.
-        user: 'admin'
+        user: <%= ENV['MONGO_ROOT_USER'] %>
 
         # The password of the user for authentication.
-        password: 'password'
+        password: <%= ENV['MONGO_ROOT_PASSWORD'] %>
 
         # The user's database roles.
         # roles:
@@ -51,7 +51,7 @@ development:
 
         # The database or source to authenticate the user against.
         # (default: the database specified above or admin)
-        auth_source: admin
+        auth_source: <%= ENV['MONGO_AUTH_SOURCE'] %>
 
         # Force the driver cluster to behave in a certain manner instead of auto-discovering.
         # Can be one of: :direct, :replica_set, :sharded. Set to :direct
@@ -297,7 +297,7 @@ test:
         read:
           mode: :primary
         max_pool_size: 1
-        user: 'admin'
-        password: 'password'
-        auth_source: 'admin'
+        user: <%= ENV['MONGO_ROOT_USER'] %>
+        password: <%= ENV['MONGO_ROOT_PASSWORD'] %>
+        auth_source: <%= ENV['MONGO_AUTH_SOURCE'] %>
         retry_writes: false
