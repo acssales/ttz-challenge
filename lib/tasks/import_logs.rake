@@ -1,6 +1,6 @@
 namespace :logs do
   desc "Import a log file from a path"
-  task :import, [:file_path] => :environment do |t, args|
+  task :import, [ :file_path ] => :environment do |t, args|
     unless args[:file_path]
       puts "Please provide a file path: bin/rails logs:import[/path/to/file.log]"
       next

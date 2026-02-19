@@ -38,7 +38,7 @@ class LogEntryTest < ActiveSupport::TestCase
   test "indexes are correctly defined" do
     indexes = LogEntry.index_specifications.map { |spec| spec.key }
 
-    assert_includes indexes, { origin: 1, event: 1 }, "Compound index missing"
-    assert_includes indexes, { timestamp: 1 }, "Timestamp index missing"
+    assert_includes indexes, { origin: 1, event: 1, timestamp: -1 }, "Compound index missing"
+    assert_includes indexes, { "extra_fields.id": 1, timestamp: -1 }, "Extrafields.id index missing"
   end
 end

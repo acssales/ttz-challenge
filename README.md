@@ -3,6 +3,7 @@
 ## Importar o log via terminal
 
 Coloque o arquivo de log em ./tmp, e execute
+
 `bin/rails "logs:import[./tmp/game_log_large.txt]"`
 
 ## Detalhes do projeto
@@ -35,7 +36,7 @@ Coloque o arquivo de log em ./tmp, e execute
 
 2. **API mínima**
 
-   [] `GET /players` → lista de jogadores com dados básicos.
+   [x] `GET /players` → lista de jogadores com dados básicos.
    [] `GET /players/:id/stats` → estatísticas de um jogador (pontuação, mortes, itens coletados, quests concluídas).
    [] `GET /leaderboard` → ranking de jogadores por pontuação.
    [] `GET /events?limit=50` → últimos eventos.
