@@ -34,6 +34,9 @@ class PlayersController < ApplicationController
       } },
       {
         "$facet": {
+          "total_xp": [
+            { "$group": { "_id": nil, "sum": { "$sum": "$extra_fields.xp" } } }
+          ],
           "deaths": [
             { "$match": { "event": "DEATH", "extra_fields.victim_id": player_id } },
             { "$count": "count" }
@@ -67,7 +70,8 @@ class PlayersController < ApplicationController
   def format_stats(stats, player_id)
     {
       player_id: player_id,
-      kills:             stats.dig("kills", 0, "count") || 0,
+      total_xp:          stats.dig("total_xp", 0, "sum") || 0,
+      kills:             stats.dig("kills", 0, "count")  || 0,
       deaths:            stats.dig("deaths", 0, "count") || 0,
       boss_kills:        stats.dig("boss_kills", 0, "count") || 0,
       total_gold_earned: stats.dig("boss_kills", 0, "total_gold") || 0,
