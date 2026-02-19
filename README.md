@@ -25,9 +25,9 @@
 
 1. **Processamento e persistência**
 
-   [] Ler o arquivo de log e extrair campos relevantes.
-   [] Normalizar dados (datas, números, strings).
-   [] Armazenar em banco relacional ou NoSQL.
+   [x] Ler o arquivo de log e extrair campos relevantes.
+   [x] Normalizar dados (datas, números, strings).
+   [x] Armazenar em banco relacional ou NoSQL.
 
 2. **API mínima**
 
@@ -51,4 +51,6 @@
 [] Atualização contínua: permitir adicionar novos logs sem duplicar dados.
 [] Autenticação simples (token via header).
 [] Documentação (Swagger ou README).
-[] Testes automatizados
+[x] Testes automatizados
+
+[x] Uso do ambiente .env
