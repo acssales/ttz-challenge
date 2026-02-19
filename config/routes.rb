@@ -17,4 +17,7 @@ Rails.application.routes.draw do
       get :stats
     end
   end
+
+  get 'leaderboard', to: 'leaderboards#index'
+  
 end

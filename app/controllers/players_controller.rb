@@ -34,6 +34,10 @@ class PlayersController < ApplicationController
       } },
       {
         "$facet": {
+          "total_points": [
+            { "$match": { "event": "SCORE" } },
+            { "$group": { "_id": nil, "sum": { "$sum": "$extra_fields.points" } } }
+          ],
           "total_xp": [
             { "$group": { "_id": nil, "sum": { "$sum": "$extra_fields.xp" } } }
           ],
@@ -70,6 +74,7 @@ class PlayersController < ApplicationController
   def format_stats(stats, player_id)
     {
       player_id: player_id,
+      score:             stats.dig("total_points", 0, "sum") || 0,
       total_xp:          stats.dig("total_xp", 0, "sum") || 0,
       kills:             stats.dig("kills", 0, "count")  || 0,
       deaths:            stats.dig("deaths", 0, "count") || 0,

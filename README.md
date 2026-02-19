@@ -38,7 +38,7 @@ Coloque o arquivo de log em ./tmp, e execute
 
 - [x] `GET /players` → lista de jogadores com dados básicos.
 - [x] `GET /players/:id/stats` → estatísticas de um jogador (pontuação, mortes, itens coletados, quests concluídas).
-- [ ] `GET /leaderboard` → ranking de jogadores por pontuação.
+- [x] `GET /leaderboard` → ranking de jogadores por pontuação.
 - [ ] `GET /events?limit=50` → últimos eventos.
 - [ ] `GET /items/top` → itens mais coletados.
 
