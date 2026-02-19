@@ -1,5 +1,9 @@
 # README
 
+## Importar o log via terminal
+
+Coloque o arquivo de log em ./tmp, e execute
+`bin/rails "logs:import[./tmp/game_log_large.txt]"`
 
 ## Detalhes do projeto
 
