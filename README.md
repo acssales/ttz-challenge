@@ -46,12 +46,12 @@ Coloque o arquivo de log em ./tmp, e execute
 
 ### **Desafio extra (opcional)**
 
-[] Endpoint `/dashboard` com:
-  [] Total de jogadores ativos no intervalo.
-  [] Pontuação total acumulada.
-  [] Itens mais coletados.
-  [] Jogadores com mais mortes.
-  [] Chefes derrotados.
+[x] Endpoint `/dashboard` com:
+  [x] Total de jogadores ativos no intervalo.
+  [x] Pontuação total acumulada.
+  [x] Itens mais coletados.
+  [x] Jogadores com mais mortes.
+  [x] Chefes derrotados.
 [] Atualização contínua: permitir adicionar novos logs sem duplicar dados.
 [] Autenticação simples (token via header).
 [] Documentação (Swagger ou README).

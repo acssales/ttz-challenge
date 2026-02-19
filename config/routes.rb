@@ -25,4 +25,6 @@ Rails.application.routes.draw do
   namespace :items do
     get "top"
   end
+
+  get 'dashboard', to: 'dashboards#show'
 end
