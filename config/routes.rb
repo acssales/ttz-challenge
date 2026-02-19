@@ -21,4 +21,8 @@ Rails.application.routes.draw do
   get 'leaderboard', to: 'leaderboards#index'
   
   get 'events', to: 'events#index'
+
+  namespace :items do
+    get 'top'
+  end
 end
