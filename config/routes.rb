@@ -20,4 +20,5 @@ Rails.application.routes.draw do
 
   get 'leaderboard', to: 'leaderboards#index'
   
+  get 'events', to: 'events#index'
 end

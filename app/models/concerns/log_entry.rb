@@ -14,4 +14,5 @@ class LogEntry
   index({ "extra_fields.defeated_by": 1 })  
   index({ event: 1, "extra_fields.points": -1 })
   index({ "extra_fields.player_id": 1, event: 1 })
+  index({ timestamp: -1 })
 end
