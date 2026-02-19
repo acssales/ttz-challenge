@@ -18,11 +18,11 @@ Rails.application.routes.draw do
     end
   end
 
-  get 'leaderboard', to: 'leaderboards#index'
-  
-  get 'events', to: 'events#index'
+  get "leaderboard", to: "leaderboards#index"
+
+  get "events", to: "events#index"
 
   namespace :items do
-    get 'top'
+    get "top"
   end
 end
