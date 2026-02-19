@@ -30,17 +30,17 @@ Coloque o arquivo de log em ./tmp, e execute
 
 1. **Processamento e persistência**
 
-   [x] Ler o arquivo de log e extrair campos relevantes.
-   [x] Normalizar dados (datas, números, strings).
-   [x] Armazenar em banco relacional ou NoSQL.
+- [x] Ler o arquivo de log e extrair campos relevantes.
+- [x] Normalizar dados (datas, números, strings).
+- [x] Armazenar em banco relacional ou NoSQL.
 
 2. **API mínima**
 
-   [x] `GET /players` → lista de jogadores com dados básicos.
-   [] `GET /players/:id/stats` → estatísticas de um jogador (pontuação, mortes, itens coletados, quests concluídas).
-   [] `GET /leaderboard` → ranking de jogadores por pontuação.
-   [] `GET /events?limit=50` → últimos eventos.
-   [] `GET /items/top` → itens mais coletados.
+- [x] `GET /players` → lista de jogadores com dados básicos.
+- [x] `GET /players/:id/stats` → estatísticas de um jogador (pontuação, mortes, itens coletados, quests concluídas).
+- [ ] `GET /leaderboard` → ranking de jogadores por pontuação.
+- [ ] `GET /events?limit=50` → últimos eventos.
+- [ ] `GET /items/top` → itens mais coletados.
 
 ---
 

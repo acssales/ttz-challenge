@@ -64,4 +64,50 @@ class PlayersControllerTest < ActionDispatch::IntegrationTest
     assert_response :success
     assert_equal [], JSON.parse(response.body)
   end
+
+  test "GET /players/:id/stats returns correct counts" do
+    p_id = "p3"
+
+    # Seed specific stats for p3
+    LogEntry.create!(origin: "COMBAT", event: "DEATH", extra_fields: { victim_id: p_id })
+    LogEntry.create!(origin: "COMBAT", event: "DEATH", extra_fields: { victim_id: p_id })
+    LogEntry.create!(origin: "COMBAT", event: "BOSS_DEFEAT", extra_fields: { defeated_by: p_id, gold: 500 })
+    LogEntry.create!(origin: "GAME", event: "QUEST_START", extra_fields: { player_id: p_id })
+
+    # Seed noise for another player (should NOT be counted)
+    LogEntry.create!(origin: "COMBAT", event: "DEATH", extra_fields: { player_id: "p1" })
+
+    get stats_player_url(p_id)
+    assert_response :success
+
+    json = JSON.parse(response.body)
+    assert_equal 2, json["deaths"]
+    assert_equal 1, json["boss_kills"]
+    assert_equal 500, json["total_gold_earned"]
+    assert_equal 1, json["quests_started"]
+  end
+
+  test "PvP combat correctly attributes kills and deaths" do
+    player_a = "p1"
+    player_b = "p2"
+
+    # SPlayer B kills Player A
+    LogEntry.create!(
+      origin: "COMBAT",
+      event: "DEATH",
+      extra_fields: { victim_id: player_a, killer_id: player_b, method: "sword" }
+    )
+
+    # Check Victim Stats (Player A)
+    get stats_player_url(player_a)
+    json_a = JSON.parse(response.body)
+    assert_equal 1, json_a["deaths"], "Player A should have 1 death"
+    assert_equal 0, json_a["kills"], "Player A should have 0 kills"
+
+    # Check Killer Stats (Player B)
+    get stats_player_url(player_b)
+    json_b = JSON.parse(response.body)
+    assert_equal 0, json_b["deaths"], "Player B should have 0 deaths"
+    assert_equal 1, json_b["kills"], "Player B should have 1 kill"
+  end
 end

@@ -38,11 +38,17 @@ class LogImporterService
   private
 
   def build_document(match)
+    extra_data = parse_extra_data(match[:extra])
+
+    if extra_data["id"]
+      extra_data["player_id"] ||= extra_data.delete("id")
+    end
+
     {
-      timestamp: Time.zone.parse("#{match[:date]} #{match[:time]}"),
-      origin:    match[:origin],
-      event:     match[:event],
-      extra_fields:  parse_extra_data(match[:extra])
+      timestamp:    Time.zone.parse("#{match[:date]} #{match[:time]}"),
+      origin:       match[:origin],
+      event:        match[:event],
+      extra_fields: extra_data
     }
   end
 

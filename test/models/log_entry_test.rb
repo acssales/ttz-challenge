@@ -39,6 +39,9 @@ class LogEntryTest < ActiveSupport::TestCase
     indexes = LogEntry.index_specifications.map { |spec| spec.key }
 
     assert_includes indexes, { origin: 1, event: 1, timestamp: -1 }, "Compound index missing"
-    assert_includes indexes, { "extra_fields.id": 1, timestamp: -1 }, "Extrafields.id index missing"
+    assert_includes indexes, { "extra_fields.player_id": 1, timestamp: -1 }, "Extrafields.player_id index missing"
+    assert_includes indexes, { "extra_fields.victim_id": 1 }, "victim_id index missing"
+    assert_includes indexes, { "extra_fields.killer_id": 1 }, "kiler_id index missing"
+    assert_includes indexes, { "extra_fields.defeated_by": 1 }, "defeated_by index missing"
   end
 end

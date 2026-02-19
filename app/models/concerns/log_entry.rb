@@ -8,5 +8,8 @@ class LogEntry
   field :extra_fields,  type: Hash
 
   index({ origin: 1, event: 1, timestamp: -1 })
-  index({ "extra_fields.id": 1, timestamp: -1 })
+  index({ "extra_fields.player_id": 1, timestamp: -1  })
+  index({ "extra_fields.victim_id": 1 })
+  index({ "extra_fields.killer_id": 1 })
+  index({ "extra_fields.defeated_by": 1 })
 end
