@@ -1,28 +1,42 @@
-# README
+# Teste Técnico para Desenvolvedor Backend na TTZ.
+
+## Criar o banco de dados
+
+Para maior simplicidade e facilidade de reprodução, utilizei uma imagem docker ao invés de uma instalação local.
+
+Para subir o banco, vá ao diretório raiz e execute
+
+`docker compose up -d`
+
+Em poucos segundos a instância estará disponível.
+Para saber mais sobre o banco de dados, veja 
+- [Banco de dados](docs/banco-de-dados.md)
 
 ## Importar o log via terminal
 
-Coloque o arquivo de log em ./tmp, e execute
+O banco de dados criado estará inicialmente vazio. Para carregar o log,
+coloque o arquivo de log em ./tmp, e execute
 
 `bin/rails "logs:import[./tmp/game_log_large.txt]"`
 
+`bin/rails db:mongoid:create_indexes`
+
+
+## Como utilizar testes automatizados
+
+Para executar todos os testes, simplesmente use
+
+`bin/rails test`
+
+Os testes utilizaram o Minitest, padrão das versões mais modernas do Rails, e não o RSpec, mais utilizado anteriormente.
+
 ## Detalhes do projeto
 
-* Ruby version - 3.4.8
-
-* Rails version - 8.1.2
-
-* System dependencies
-
-* Database creation
-
-* Database initialization
-
-* How to run the test suite
-
-* Services (job queues, cache servers, search engines, etc.)
-
-* Deployment instructions
+| Tech  | versão |
+|-------|--------|
+| Ruby  | 3.4.8  |
+| Rails | 8.1.2  |
+| Mongo | 8.2.5  |
 
 ---
 
@@ -46,15 +60,18 @@ Coloque o arquivo de log em ./tmp, e execute
 
 ### **Desafio extra (opcional)**
 
-[x] Endpoint `/dashboard` com:
-  [x] Total de jogadores ativos no intervalo.
-  [x] Pontuação total acumulada.
-  [x] Itens mais coletados.
-  [x] Jogadores com mais mortes.
-  [x] Chefes derrotados.
-[] Atualização contínua: permitir adicionar novos logs sem duplicar dados.
-[] Autenticação simples (token via header).
-[] Documentação (Swagger ou README).
-[x] Testes automatizados
+- [x] Endpoint `/dashboard` com: [^1]
+  - [x] Total de jogadores ativos no intervalo.
+  - [x] Pontuação total acumulada.
+  - [x] Itens mais coletados.
+  - [x] Jogadores com mais mortes.
+  - [x] Chefes derrotados.
+- [ ] Atualização contínua: permitir adicionar novos logs sem duplicar dados.
+- [ ] Autenticação simples (token via header).
+- [ ] Documentação (Swagger ou README).
+- [x] Testes automatizados
+- [x] Uso do ambiente .env
 
-[x] Uso do ambiente .env
+[^1] Para o /dashboard, pode ser passada uma data como no exemplo:
+http://localhost:3000/dashboard?start_date=2025-08-04&end_date=2025-08-31
+Por padrão ele exibe dados das últimas 24h (que não tem eventos relevantes nesse log...)
